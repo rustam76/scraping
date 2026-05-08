@@ -66,7 +66,16 @@ def scrape_kabupaten_data(var_id, var_name, years):
         turvars_meta = {str(item.get('turvar_id', item.get('val'))): item.get('turvar', item.get('label')) for item in res.get('turvar', [])}
         vervars_meta = {str(item.get('kode_ver_id', item.get('val'))): item.get('vervar', item.get('label')) for item in res.get('vervar', [])}
         
-        year_val = years_meta.get(y_id, f"Year_{y_id}")
+        year_map_hardcoded = {
+            "121": "2021",
+            "122": "2022",
+            "123": "2023",
+            "124": "2024",
+            "125": "2025",
+            "126": "2026"
+        }
+        
+        year_val = year_map_hardcoded.get(y_id, f"Year_{y_id}")
 
         for vervar_id, kab_name in vervars_meta.items():
             for turvar_id, turvar_val in turvars_meta.items():
@@ -87,7 +96,7 @@ if __name__ == "__main__":
         ("2193", "PDRB ADHB"),
         ("2194", "PDRB ADHK")
     ]
-    years_to_fetch = ["123", "122", "121"] # 2023, 2022, 2021
+    years_to_fetch = ["126", "125", "124", "123", "122", "121"] # 2026 to 2021
     
     print("Fetching province mapping...")
     prov_map = get_provinces()
